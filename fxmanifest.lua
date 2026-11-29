@@ -1,4 +1,5 @@
 fx_version 'cerulean'
+name 'kora_cityhall'
 game 'gta5'
 lua54 'yes'
 provide 'qb-cityhall'
@@ -9,6 +10,8 @@ version '1.0.0'
 
 dependency 'kora_lib'
 dependency 'kora_core'
+dependency 'kora_target'
+dependency 'kora_multijob'
 
 shared_scripts {
     '@kora_lib/init.lua',
