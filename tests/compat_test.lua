@@ -14,6 +14,11 @@ Kora = {
     lang = function(key) return key end,
     distance = { player = function(src, coords) return near[src] == coords end },
     notify = { send = function(src, data) notified[#notified + 1] = data end },
+    bridge = {
+        canAddItem = function() return true end,
+        getFreeWeight = function() return freeWeight end,
+        addItem = function(src, item) bought[#bought + 1] = item return true end,
+    },
 }
 exports = setmetatable({
     kora_multijob = { addJob = function(_, src, job, grade) added[#added + 1] = { src, job, grade } return true end },
@@ -21,11 +26,6 @@ exports = setmetatable({
         getPlayerData = function() return { citizenid = 'C', charinfo = {} } end,
         removeMoney = function(_, _, _, amount) money[#money + 1] = -amount return true end,
         addMoney = function(_, _, _, amount) money[#money + 1] = amount return true end,
-    },
-    ['qb-inventory'] = {
-        CanAddItem = function() return true end,
-        GetFreeWeight = function() return freeWeight end,
-        AddItem = function(_, src, item) bought[#bought + 1] = item return true end,
     },
 }, { __call = function(_, name, fn) exportsDefined[name] = fn end })
 dofile(resourceDirectory .. 'server/server.lua')

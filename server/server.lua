@@ -63,7 +63,7 @@ local function giveStarterItems()
                 changed = true
                 if not isCurrentCharacter(src, citizenid) then return end
                 local info = getLicenseInfo(Player, item)
-                local added = exports['qb-inventory']:AddItem(src, item, 1, false, info, 'qb-cityhall:giveStarterItems')
+                local added = Kora.bridge.addItem(src, item, 1, false, info, 'qb-cityhall:giveStarterItems')
                 if added == false then
                     if not isCurrentCharacter(src, citizenid) then return end
                     remaining[item] = true
@@ -89,9 +89,9 @@ local function tooFar(src)
 end
 
 local function hasCarryRoom(src, item)
-    if not exports['qb-inventory']:CanAddItem(src, item, 1) then return false end
+    if not Kora.bridge.canAddItem(src, item, 1) then return false end
     if Config.RequireFreeWeight then
-        local ok, free = pcall(function() return exports['qb-inventory']:GetFreeWeight(src) end)
+        local ok, free = pcall(function() return Kora.bridge.getFreeWeight(src) end)
         if ok and type(free) == 'number' and free <= 0 then return false end
     end
     return true
@@ -127,7 +127,7 @@ local function purchaseID(src, key, license)
             type = 'error'
         })
     end
-    if not exports['qb-inventory']:AddItem(src, license, 1, false, info, 'qb-cityhall:purchaseID') then
+    if not Kora.bridge.addItem(src, license, 1, false, info, 'qb-cityhall:purchaseID') then
         exports.kora_core:addMoney(src, 'cash', price, 'cityhall id refund')
         return Kora.notify.send(src, { title = Kora.lang('menus.city_hall'), message = Kora.lang('notify.inventory_full'), type = 'error' })
     end
