@@ -46,24 +46,25 @@ exports = setmetatable({
             return true
         end,
     },
-    ['qb-inventory'] = {
-        AddItem = function(_, src, item, amount, slot, info, reason)
-            attempts[item] = (attempts[item] or 0) + 1
-            assert(amount == 1 and slot == false and reason == 'qb-cityhall:giveStarterItems')
-            local pending = players[src].metadata.starterItems
-            assert(type(pending) == 'table' and pending[item] == false, 'reserve entitlement through the setter before granting')
-            if onAdd then onAdd(src, item) end
-            if failures[item] == 'error' then error('inventory export failed') end
-            if failures[item] == 'nil' then return nil end
-            if failures[item] then return false end
-            local data = players[src]
-            data.items[item] = (data.items[item] or 0) + amount
-            data.info = data.info or {}
-            data.info[item] = clone(info)
-            return true
-        end,
-    },
 }, { __call = function() end })
+Kora.bridge = {
+    addItem = function(src, item, amount, slot, info, reason)
+        attempts[item] = (attempts[item] or 0) + 1
+        assert(amount == 1 and slot == false and reason == 'qb-cityhall:giveStarterItems')
+        local pending = players[src].metadata.starterItems
+        assert(type(pending) == 'table' and pending[item] == false, 'reserve entitlement through the setter before granting')
+        if onAdd then onAdd(src, item) end
+        if failures[item] == 'error' then error('inventory export failed') end
+        if failures[item] == 'nil' then return nil end
+        if failures[item] then return false end
+        local data = players[src]
+        data.items[item] = (data.items[item] or 0) + amount
+        data.info = data.info or {}
+        data.info[item] = clone(info)
+        return true
+    end,
+}
+
 Config = { GiveStarterItems = true }
 dofile(resourceDirectory .. 'server/server.lua')
 local claim = assert(events['qb-cityhall:server:getIDs'], 'legacy network event must stay registered')
