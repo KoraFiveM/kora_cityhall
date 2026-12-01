@@ -1,5 +1,5 @@
 local sourceFile = debug.getinfo(1, 'S').source:sub(2)
-local resourceDirectory = (sourceFile:match('^(.*[/\\])') or './') .. '../'
+local resourceDirectory = (sourceFile:match('^(.*[/\\])') or './') .. '../../'
 
 local events, exportsDefined, added, notified, bought = {}, {}, {}, {}, {}
 local near, freeWeight, money = {}, 10, {}
