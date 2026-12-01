@@ -71,7 +71,7 @@ kora_core stamps a new character with `metadata.starterItems`, a table of `item 
 - Server (`server/server.lua`): the only place that charges money, adds items, checks distance and assigns jobs. It registers the net events and one export.
 - Shared (`shared/config.lua`): the `Config` table, wrapped with `Kora.config.adopt(Config)` so it is available to kora_lib's configuration tooling on both sides.
 - NUI: no HTML/JS files in this resource. The UI is the generic Kora NUI app host in kora_lib, driven by the `navigation` table built in `buildNavigation`. The app uses `layout = 'compact'`, `placement = 'right'`, `defaultView = 'identity'` and the icon `Landmark`.
-- Tests: `tests/compat_test.lua`, `tests/starter_items_test.lua` and `tests/run.sh` are developer tests, not loaded by the manifest.
+- Tests: `.workspace/test/compat_test.lua`, `.workspace/test/starter_items_test.lua` and `.workspace/test/run.sh` are developer tests, not loaded by the manifest.
 
 ## A complete hall entry
 
