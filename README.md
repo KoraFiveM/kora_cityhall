@@ -37,7 +37,7 @@ City services for the Kora framework: City Hall clerks where players buy identit
 
 Edit `shared/config.lua`. Main options: `Config.Cityhalls`, `Config.AvailableJobs`, `Config.PurchaseDistance` (default `5.0`), `Config.RequireFreeWeight` (`true`), `Config.ConfirmActions` (`true`), `Config.GiveStarterItems` (`true`).
 
-Full documentation: [docs/](docs/index.md).
+Full documentation: [.workspace/docs/](.workspace/docs/index.md).
 
 ## Compatibility
 

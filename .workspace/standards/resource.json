@@ -50,8 +50,8 @@
       "fxmanifest.lua"
     ],
     "test": [
-      "tests/compat_test.lua",
-      "tests/starter_items_test.lua"
+      ".workspace/test/compat_test.lua",
+      ".workspace/test/starter_items_test.lua"
     ]
   },
   "exclude": [
@@ -71,7 +71,7 @@
     "txData/*",
     "storage/*",
     "stream/*",
-    "docs/*",
+    ".workspace/docs/*",
     "__pycache__/*",
     "modules/lookup/data/*"
   ],
