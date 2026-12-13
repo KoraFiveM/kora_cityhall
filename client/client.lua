@@ -1,11 +1,10 @@
-
 local APP_ID = 'qb-cityhall:kiosk'
 
 local function buildIdentityItems(key)
     local tbl
-    if not Config or not Config.Cityhalls[key] or not Config.Cityhalls[key].licenses then 
+    if not Config or not Config.Cityhalls[key] or not Config.Cityhalls[key].licenses then
         tbl = {
-            id_card = {label = 'id_card', price = 100, image = 'default'}
+            id_card = { label = 'id_card', price = 100, image = 'default' },
         }
     else
         tbl = Config.Cityhalls[key].licenses
@@ -23,7 +22,9 @@ local function buildIdentityItems(key)
                 id = 'purchase:' .. license,
                 label = Kora.lang('menus.purchase'),
                 variant = 'primary',
-                confirm = Config.ConfirmActions and Kora.lang('menus.confirm_purchase', item and item.label or license, data.price) or nil,
+                confirm = Config.ConfirmActions
+                        and Kora.lang('menus.confirm_purchase', item and item.label or license, data.price)
+                    or nil,
             },
         }
     end
@@ -43,7 +44,8 @@ local function buildJobItems()
                 id = 'apply:' .. jobName,
                 label = Kora.lang('menus.apply'),
                 variant = 'primary',
-                confirm = Config.ConfirmActions and Kora.lang('menus.confirm_apply', job and job.label or jobName) or nil,
+                confirm = Config.ConfirmActions and Kora.lang('menus.confirm_apply', job and job.label or jobName)
+                    or nil,
             },
         }
     end
@@ -81,7 +83,9 @@ end
 
 local function onAppAction(actionId, context)
     local key = context.data and context.data.key
-    if not key then return end
+    if not key then
+        return
+    end
 
     local license = actionId:match('^purchase:(.+)$')
     if license then
@@ -115,11 +119,17 @@ end
 
 local function init()
     local initialKey = next(Config.Cityhalls)
-    if not initialKey then return end
+    if not initialKey then
+        return
+    end
     registerCityhallApp(initialKey)
 
     for key, cityhall in pairs(Config.Cityhalls) do
-        local ped = Kora.entities.create(cityhall.ped or 'a_m_m_hasjew_01', cityhall.coords, {freeze = true, invincible = true, blockNonTempEvents = true})
+        local ped = Kora.entities.create(
+            cityhall.ped or 'a_m_m_hasjew_01',
+            cityhall.coords,
+            { freeze = true, invincible = true, blockNonTempEvents = true }
+        )
         SetEntityHeading(ped, cityhall.coords.w)
         SetPedCanRagdoll(ped, false)
         SetPedFleeAttributes(ped, 0, false)
@@ -130,7 +140,7 @@ local function init()
                 sprite = cityhall.blipData.sprite,
                 scale = cityhall.blipData.scale,
                 color = cityhall.blipData.color,
-                label = cityhall.blipData.title
+                label = cityhall.blipData.title,
             })
         end
         exports.kora_target:addEntity(ped, {
@@ -139,8 +149,8 @@ local function init()
                 label = Kora.lang('menus.city_hall'),
                 onSelect = function()
                     openCityhallMenu(key)
-                end
-            }
+                end,
+            },
         })
     end
 end
@@ -153,7 +163,9 @@ local function nearestCityhallKey()
     local best, bestDist
     for key, cityhall in pairs(Config.Cityhalls) do
         local dist = #(pos - vec3(cityhall.coords.x, cityhall.coords.y, cityhall.coords.z))
-        if not bestDist or dist < bestDist then best, bestDist = key, dist end
+        if not bestDist or dist < bestDist then
+            best, bestDist = key, dist
+        end
     end
     return best
 end
@@ -161,7 +173,9 @@ end
 for _, name in ipairs({ 'openCityhallMenu', 'openIdentityMenu', 'openJobMenu' }) do
     RegisterNetEvent('qb-cityhall:client:' .. name, function()
         local key = nearestCityhallKey()
-        if key then openCityhallMenu(key) end
+        if key then
+            openCityhallMenu(key)
+        end
     end)
 end
 
@@ -180,11 +194,15 @@ AddEventHandler('qb-clothing:client:CreateFirstCharacter', function()
 end)
 
 AddEventHandler('qb-clothing:client:onMenuClose', function()
-    if not awaitingFirstOutfit then return end
+    if not awaitingFirstOutfit then
+        return
+    end
     awaitingFirstOutfit = false
     TriggerServerEvent('qb-cityhall:server:getIDs')
 end)
 
 AddEventHandler('kora_multichar:client:spawnComplete', function(isNew)
-    if isNew ~= true and Config.GiveStarterItems then TriggerServerEvent('qb-cityhall:server:getIDs') end
+    if isNew ~= true and Config.GiveStarterItems then
+        TriggerServerEvent('qb-cityhall:server:getIDs')
+    end
 end)

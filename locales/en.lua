@@ -7,14 +7,14 @@ return {
         no_licenses = 'Player: %s | No licenses configured for this cityhall',
         license_config_missing = 'Player: %s | License configuration is missing for the given license | %s',
         cityhall_too_far = 'Player: %s | Player is too far from the cityhall',
-        job_doesnt_exist = 'Player: %s | Job: %s | does not exist in Config.AvailableJobs'
+        job_doesnt_exist = 'Player: %s | Job: %s | does not exist in Config.AvailableJobs',
     },
     notify = {
-        no_cash = 'You don\'t have enough money on you, you need %s cash',
+        no_cash = "You don't have enough money on you, you need %s cash",
         too_far = 'You are too far from the City Hall.',
         inventory_full = 'Your inventory is full.',
         license_unavailable = 'This licence is unavailable.',
-        job_applied = 'You have successfully applied for the job.'
+        job_applied = 'You have successfully applied for the job.',
     },
     menus = {
         license_cost = 'Price: $ %s',
@@ -29,5 +29,5 @@ return {
         apply = 'Apply',
         confirm_purchase = 'Purchase %s for $%s?',
         confirm_apply = 'Apply for the %s job?',
-    }
+    },
 }
