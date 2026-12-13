@@ -1,28 +1,29 @@
-fx_version('cerulean')
-name('kora_cityhall')
-game('gta5')
-lua54('yes')
-provide('qb-cityhall')
-use_fxv2_oal('yes')
-author('Kora')
-description('Allows players to purchase id cards and licenses or change their job')
-version('1.0.0')
+fx_version 'cerulean'
+name 'kora_cityhall'
+game 'gta5'
+lua54 'yes'
+provide 'qb-cityhall'
+use_fxv2_oal 'yes'
+author 'Kora'
+description 'Allows players to purchase id cards and licenses or change their job'
+version '1.0.0'
 
-dependency('kora_lib')
-dependency('kora_core')
-dependency('kora_target')
-dependency('kora_multijob')
+dependency 'kora_lib'
+dependency 'kora_core'
+dependency 'kora_target'
+dependency 'kora_multijob'
 
-shared_scripts({
+shared_scripts {
     '@kora_lib/init.lua',
-    'shared/**.lua',
-})
+    'shared/**.lua'
+}
 
-server_script('server/**.lua')
+server_script 'server/**.lua'
 
-client_scripts({
-    'client/**.lua',
-})
-files({
-    'locales/*.lua',
-})
+client_scripts {
+    'client/**.lua'
+}
+files {
+    'locales/*.lua'
+}
+
