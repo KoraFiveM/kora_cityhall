@@ -7,14 +7,14 @@ return {
         no_licenses = 'Mängija: %s | Selle raekoja jaoks pole lubasid seadistatud',
         license_config_missing = 'Mängija: %s | Antud loa seadistus puudub | %s',
         cityhall_too_far = 'Mängija: %s | Mängija on raekojast liiga kaugel',
-        job_doesnt_exist = 'Mängija: %s | Töökoht: %s | pole Config.Jobs olemas'
+        job_doesnt_exist = 'Mängija: %s | Töökoht: %s | pole Config.Jobs olemas',
     },
     notify = {
         no_cash = 'Sul pole piisavalt raha kaasas, vajad %s sularaha',
-        too_far = "Oled raekojast liiga kaugel.",
-        inventory_full = "Su inventar on täis.",
-        license_unavailable = "See litsents pole saadaval.",
-        job_applied = "Esitasid tööle edukalt avalduse.",
+        too_far = 'Oled raekojast liiga kaugel.',
+        inventory_full = 'Su inventar on täis.',
+        license_unavailable = 'See litsents pole saadaval.',
+        job_applied = 'Esitasid tööle edukalt avalduse.',
     },
     menus = {
         license_cost = 'Hind: %s $',
@@ -28,6 +28,6 @@ return {
         purchase = 'Osta',
         apply = 'Kandideeri',
         confirm_purchase = 'Osta %s hinnaga $%s?',
-        confirm_apply = 'Kandideeri töökohale %s?'
-    }
+        confirm_apply = 'Kandideeri töökohale %s?',
+    },
 }

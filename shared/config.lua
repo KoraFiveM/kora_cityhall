@@ -31,7 +31,7 @@ Config.Cityhalls = {
             display = 4,
             scale = 0.65,
             color = 0,
-            title = 'City Services'
+            title = 'City Services',
         },
         licenses = {
             id_card = {
@@ -42,7 +42,7 @@ Config.Cityhalls = {
             },
             weaponlicense = {
                 price = 200,
-            }
+            },
         },
     },
 }

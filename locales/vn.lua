@@ -7,14 +7,14 @@ return {
         no_licenses = 'Người chơi: %s | Không có giấy phép nào được cấu hình cho tòa thị chính này',
         license_config_missing = 'Người chơi: %s | Thiếu cấu hình giấy phép cho giấy phép đã cho | %s',
         cityhall_too_far = 'Người chơi: %s | Người chơi ở quá xa tòa thị chính',
-        job_doesnt_exist = 'Người chơi: %s | Công việc: %s | không tồn tại trong Config.Jobs'
+        job_doesnt_exist = 'Người chơi: %s | Công việc: %s | không tồn tại trong Config.Jobs',
     },
     notify = {
         no_cash = 'Bạn không có đủ tiền trong người, bạn cần %s tiền mặt',
-        too_far = "Bạn đang ở quá xa tòa thị chính.",
-        inventory_full = "Túi đồ của bạn đã đầy.",
-        license_unavailable = "Giấy phép này hiện không khả dụng.",
-        job_applied = "Bạn đã ứng tuyển công việc thành công.",
+        too_far = 'Bạn đang ở quá xa tòa thị chính.',
+        inventory_full = 'Túi đồ của bạn đã đầy.',
+        license_unavailable = 'Giấy phép này hiện không khả dụng.',
+        job_applied = 'Bạn đã ứng tuyển công việc thành công.',
     },
     menus = {
         license_cost = 'Giá: %s $',
@@ -28,6 +28,6 @@ return {
         purchase = 'Mua',
         apply = 'Ứng tuyển',
         confirm_purchase = 'Mua %s với giá $%s?',
-        confirm_apply = 'Ứng tuyển công việc %s?'
-    }
+        confirm_apply = 'Ứng tuyển công việc %s?',
+    },
 }
